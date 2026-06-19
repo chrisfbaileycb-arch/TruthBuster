@@ -26,15 +26,8 @@ export async function POST(request: Request) {
   const profile = await getProfile();
   const plan = profile?.plan ?? 'free';
 
-  // Enforce the monthly scan quota before spending a Vision call.
-  const used = await consumeScan(supabase, user.id);
-  if (used === null) {
-    return NextResponse.json(
-      { error: 'Monthly scan limit reached. Upgrade for unlimited scans.' },
-      { status: 402 },
-    );
-  }
-
+  // Validate the upload BEFORE consuming a scan, so a bad file never costs the
+  // user one of their monthly scans.
   const form = await request.formData();
   const file = form.get('file');
   if (!(file instanceof File)) {
@@ -44,6 +37,15 @@ export async function POST(request: Request) {
   const mediaType = file.type as SupportedMediaType;
   if (!SUPPORTED.includes(mediaType)) {
     return NextResponse.json({ error: `Unsupported file type: ${file.type}` }, { status: 415 });
+  }
+
+  // Enforce the monthly scan quota before spending a Vision call.
+  const used = await consumeScan(supabase, user.id);
+  if (used === null) {
+    return NextResponse.json(
+      { error: 'Monthly scan limit reached. Upgrade for unlimited scans.' },
+      { status: 402 },
+    );
   }
 
   const base64 = Buffer.from(await file.arrayBuffer()).toString('base64');
