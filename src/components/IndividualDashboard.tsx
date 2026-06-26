@@ -26,12 +26,12 @@ export function IndividualDashboard({
   return (
     <div className="space-y-4">
       <header className="flex items-center justify-between">
-        <div>
+        <Link href="/account" className="-m-1 rounded-lg p-1">
           <p className="text-sm text-slate-500">Welcome back</p>
           <h1 className="text-xl font-bold text-slate-900">
             {profile.display_name ?? 'there'}
           </h1>
-        </div>
+        </Link>
         <Link href="/scan" className="btn-primary text-sm">
           + Scan
         </Link>

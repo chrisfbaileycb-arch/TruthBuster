@@ -17,11 +17,16 @@ export function PracticeManager({
 
   return (
     <div className="space-y-4">
-      <header>
-        <p className="text-sm text-slate-500">Practice Manager</p>
-        <h1 className="text-xl font-bold text-slate-900">
-          {profile.display_name ?? 'Your firm'}
-        </h1>
+      <header className="flex items-start justify-between">
+        <div>
+          <p className="text-sm text-slate-500">Practice Manager</p>
+          <h1 className="text-xl font-bold text-slate-900">
+            {profile.display_name ?? 'Your firm'}
+          </h1>
+        </div>
+        <Link href="/account" className="text-sm font-medium text-brand">
+          Account
+        </Link>
       </header>
 
       <PrimaryDisclosure />

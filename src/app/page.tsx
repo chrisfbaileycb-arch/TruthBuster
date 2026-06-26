@@ -44,6 +44,16 @@ export default function LandingPage() {
       <p className="rounded-xl border border-brand/20 bg-brand/5 px-3 py-2 text-xs leading-relaxed text-brand-dark">
         {ANALYSIS_ONLY_NOTE}
       </p>
+
+      <footer className="pt-2 text-center text-xs text-slate-400">
+        <Link href="/privacy" className="font-medium text-brand">
+          Privacy
+        </Link>
+        {' · '}
+        <Link href="/terms" className="font-medium text-brand">
+          Terms
+        </Link>
+      </footer>
     </main>
   );
 }
