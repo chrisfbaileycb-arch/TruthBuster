@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ANALYSIS_ONLY_NOTE } from '@/lib/disclosures';
-import { TruthbusterMark } from '@/components/TruthbusterMark';
+import { Wordmark } from '@/components/Wordmark';
 
 const FEATURES = [
   ['📷', 'Scan or forward', 'Snap a photo, upload a PDF, or forward a bill to your private inbox.'],
@@ -12,10 +12,7 @@ export default function LandingPage() {
   return (
     <main className="app-shell space-y-8">
       <section className="space-y-3 pt-6 text-center">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0A1413] text-white">
-          <TruthbusterMark size={40} />
-        </span>
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand">Truthbuster</p>
+        <Wordmark stacked tileSize={56} className="mb-2" />
         <h1 className="text-3xl font-bold leading-tight text-slate-900">
           Catch the charge you’d have missed.
         </h1>
