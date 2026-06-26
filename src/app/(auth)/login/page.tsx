@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import { TruthbusterMark } from '@/components/TruthbusterMark';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -35,6 +36,9 @@ export default function LoginPage() {
   return (
     <main className="app-shell flex min-h-screen flex-col justify-center space-y-6">
       <header className="space-y-1 text-center">
+        <span className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0A1413] text-white">
+          <TruthbusterMark size={34} />
+        </span>
         <p className="text-sm font-semibold uppercase tracking-wide text-brand">Truthbuster</p>
         <h1 className="text-2xl font-bold text-slate-900">Sign in</h1>
         <p className="text-sm text-slate-600">We’ll email you a magic link — no password.</p>
